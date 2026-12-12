@@ -10,18 +10,14 @@ module.exports = {
   reactStrictMode: true,
   serverRuntimeConfig: config.serverRuntimeConfig,
   publicRuntimeConfig: config.publicRuntimeConfig,
+  async rewrites() {
+    return [
+      { source: '/auth/:path*', destination: '/home' },
+      { source: '/homepage', destination: '/home' },
+    ]
+  },
   async redirects() {
     return [
-      {
-        source: '/auth/:path*',
-        destination: '/home',
-        permanent: true,
-      },
-      {
-        source: '/homepage',
-        destination: '/home',
-        permanent: true,
-      },
       {
         source: '/catalog.aspx',
         destination: '/catalog',
