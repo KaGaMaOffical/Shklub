@@ -13,6 +13,16 @@ module.exports = {
   async redirects() {
     return [
       {
+        source: '/auth/:path*',
+        destination: '/home',
+        permanent: true,
+      },
+      {
+        source: '/homepage',
+        destination: '/home',
+        permanent: true,
+      },
+      {
         source: '/catalog.aspx',
         destination: '/catalog',
         permanent: true,
